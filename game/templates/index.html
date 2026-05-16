@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⭐ Purble Pairs ⭐ — Memory Matching Game</title>
+  <meta name="description" content="Purble Pairs — A premium neon memory matching game. Match every pair to win!" />
+
+  <!-- Google Font — Outfit (modern geometric sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Our stylesheet served from Flask static folder -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ==================== FLOATING BACKGROUND PARTICLES ==================== -->
+  <div id="bg-particles" aria-hidden="true"></div>
+
+  <!-- ==================== MAIN WRAPPER ==================== -->
+  <div class="wrapper">
+
+    <!-- ——— HEADER ——— -->
+    <header class="header">
+      <h1 class="title">⭐ Purble Pairs ⭐</h1>
+      <p class="subtitle">Match every pair to win!</p>
+    </header>
+
+    <!-- ——— DIFFICULTY SELECTOR ——— -->
+    <nav class="difficulty-bar" aria-label="Difficulty">
+      <button class="diff-btn active" data-size="4" id="btn-easy">Easy 4×4</button>
+      <button class="diff-btn" data-size="6" id="btn-medium">Medium 6×6</button>
+      <button class="diff-btn" data-size="8" id="btn-hard">Hard 8×8</button>
+    </nav>
+
+    <!-- ——— STATS PANEL ——— -->
+    <section class="stats-panel" aria-label="Game stats">
+      <div class="stat-card" id="stat-moves">
+        <span class="stat-label">Moves</span>
+        <span class="stat-value" id="moves-count">0</span>
+      </div>
+      <div class="stat-card" id="stat-timer">
+        <span class="stat-label">Timer</span>
+        <span class="stat-value" id="timer-display">00:00</span>
+      </div>
+      <div class="stat-card" id="stat-best">
+        <span class="stat-label">Best</span>
+        <span class="stat-value" id="best-display">—</span>
+      </div>
+      <button class="restart-btn" id="restart-btn" title="Restart Game">
+        <span class="restart-icon">↻</span> Restart
+      </button>
+    </section>
+
+    <!-- ——— GAME BOARD ——— -->
+    <main class="board-container">
+      <div class="board" id="game-board"></div>
+    </main>
+  </div>
+
+  <!-- ==================== WIN MODAL ==================== -->
+  <div class="modal-overlay" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modal-title">🎉 You Won! 🎉</h2>
+      <p class="modal-subtitle" id="modal-stats"></p>
+      <p class="modal-best" id="modal-best"></p>
+      <button class="modal-btn" id="modal-play-again">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ==================== CONFETTI CANVAS ==================== -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Game logic served from Flask static folder -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
